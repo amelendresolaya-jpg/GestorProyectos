@@ -1,0 +1,89 @@
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+
+import { useAuth } from './context/AuthContext';
+
+import Login from './components/Login';
+
+import SingAuth from './components/SingAuth';
+
+import Dashboard from './components/Dashboard';
+
+import EditProject from './components/EditProject';
+
+import CreateProject from './components/CreateProject';
+
+
+
+
+
+//Componente para proteger las rutas
+
+const PrivateRouter = ({ children }) => {
+
+ const { currentUser } = useAuth();
+
+ return currentUser ? children : <Navigate to="/login" />;
+
+}
+
+
+
+function App() {
+
+ return (
+
+  <Router>
+
+   <Routes>
+
+    <Route path="/login" element={<Login />} />
+
+    <Route path="/singauth" element={<SingAuth />} />
+
+    <Route path="/" element={
+
+     <PrivateRouter>
+
+      <Dashboard />
+
+     </PrivateRouter>
+
+    } />
+
+
+
+    //Ruta para la página de creación de proyectos.
+
+    <Route path="/create-project" element={
+
+     <PrivateRouter>
+
+      <CreateProject />
+
+     </PrivateRouter>
+
+    } />
+
+
+
+    <Route path="/edit-project/:id" element={
+
+     <PrivateRouter>
+
+      <EditProject />
+
+     </PrivateRouter>
+
+    } />
+
+
+
+   </Routes>
+
+  </Router>
+
+ )
+
+}
+
+export default App;
